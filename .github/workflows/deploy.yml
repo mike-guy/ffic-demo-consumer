@@ -14,7 +14,7 @@ permissions: {}
 
 jobs:
   deploy:
-    uses: mike-guy/ffic-demo-central/.github/workflows/terraform-deploy.yml@c2b9c38d3a02c1e31fee86c98a45be60c6912b5e
+    uses: mike-guy/ffic-demo-central/.github/workflows/terraform-deploy.yml@v1.1.0
     with:
       environment: ${{ inputs.environment }}
       client-id: 01c75546-0b07-4ff0-aa36-603d27b8f80f
