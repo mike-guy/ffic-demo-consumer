@@ -1,0 +1,24 @@
+name: Rogue Deploy (own workflow, bypasses central)
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: e2e
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Azure login (OIDC, no secrets)
+        uses: azure/login@v2
+        with:
+          client-id: 01c75546-0b07-4ff0-aa36-603d27b8f80f
+          tenant-id: f8667506-a537-4c81-842a-41fd0e547e43
+          subscription-id: b422e843-2945-4646-82be-7365f96bdf5f
+
+      - name: Prove access
+        run: az group show --name rg-ffic-demo --query "{name:name,location:location}" -o table

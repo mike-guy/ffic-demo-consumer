@@ -1,0 +1,25 @@
+name: Deploy (via central workflow)
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to run against
+        required: true
+        default: e2e
+        type: choice
+        options: [e2e, other]
+
+permissions: {}
+
+jobs:
+  deploy:
+    uses: mike-guy/ffic-demo-central/.github/workflows/terraform-deploy.yml@v1.0.0
+    with:
+      environment: ${{ inputs.environment }}
+      client-id: 01c75546-0b07-4ff0-aa36-603d27b8f80f
+      tenant-id: f8667506-a537-4c81-842a-41fd0e547e43
+      subscription-id: b422e843-2945-4646-82be-7365f96bdf5f
+    permissions:
+      id-token: write
+      contents: read
